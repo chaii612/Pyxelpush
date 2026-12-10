@@ -43,12 +43,12 @@ def move(grille, move_range, move_colonne):
 
     if cible in ("$", "*"):
         bloc_range, bloc_colonne = new_range + move_range, new_colonne + move_colonne
-        derriere = grille[bloc_range][bloc_colonne]
-        if derriere in (" ", "."):
-            grille[bloc_range][bloc_colonne] = "*" if derriere == "." else "$"
+        devant = grille[bloc_range][bloc_colonne]
+        if devant in (" ", "."):
+            grille[bloc_range][bloc_colonne] = "*" if devant == "." else "$"
             grille[new_range][new_colonne] = "+" if cible == "*" else "@"
             grille[range][colonne] = "." if p_actuelle == "+" else " "
-            if derriere == ".":
+            if devant == ".":
                 pyxel.play(0, 2)
             return True
     return False
@@ -139,7 +139,7 @@ def draw():
                 pyxel.circ(x + SIZE // 2, y + SIZE // 2, 6, pyxel.COLOR_DARK_BLUE if case == "+" else pyxel.COLOR_RED)
 
     if finish:
-        pyxel.text(5, 15, "Bravo ! Vous avez termine les 3 niveaux !", 11)
+        pyxel.text(5, 15, "Bravo ! Vous avez termine tous les niveaux !", 11)
     
     if level_finish and not finish:
         pyxel.text(5, 15, "Bravo ! Vous avez termine le niveau !", 11)

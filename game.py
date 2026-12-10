@@ -144,9 +144,7 @@ def draw():
     if level_finish and not finish:
         pyxel.text(5, 15, "Bravo ! Vous avez termine le niveau !", 11)
         message = "Niveau suivant : ESPACE"
-        x = pyxel.width - len(message) * 4 - 5
-        y = pyxel.height - 10
-        pyxel.text(x, y, message, 7)
+        pyxel.text(303, 310, message, 7)
 
     pyxel.text(5, 5, f"Niveau {level + 1}  Coups: {coups}", 7)
     pyxel.text(5, pyxel.height - 10, "R : recommencer  Q: Quitter", 7) 
